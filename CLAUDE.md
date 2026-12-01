@@ -7,11 +7,11 @@ Talend components that run a Prometheus exporter inside a job and feed it gauge 
 ## Build
 
 ```bash
-mvn clean package                      # test, assemble component(s), copy them to ${custom_component_folder}
+mvn clean install                      # test, assemble component(s), copy them to ${custom_component_folder}
 mvn test -Dtest=SomeTest#someMethod   # single test class or method
 ```
 
-Java 8; `cimt-talendcomp-maven-plugin` 2.1. `custom_component_folder` is defined in `~/.m2/settings.xml`.
+Java 8; `cimt-talendcomp-maven-plugin` 5.0: the components are assembled in the phase `install`, `mvn package` only builds the jar. `custom_component_folder` is defined in `~/.m2/settings.xml`.
 
 ## Structure
 
@@ -20,4 +20,4 @@ Java 8; `cimt-talendcomp-maven-plugin` 2.1. `custom_component_folder` is defined
 - Components: tPrometheusExporter, tPrometheusOutputGauge. Each has its own plugin `<execution>` in `pom.xml`.
   Only tPrometheusExporter bundles the jars; the others set `noJars` and need a jar-bundling component in the same job.
 - tPrometheusExporterResponse exists in `src/main/components` without a plugin execution, so it is copied unprocessed (no IMPORTS/version update).
-- Generated at `package`, do not hand-edit: the `<IMPORTS>` block and HEADER `VERSION`/`RELEASE_DATE` in `_java.xml`, and jars in the component folders. Bump the version in `pom.xml`.
+- Generated at `install`, do not hand-edit: the `<IMPORTS>` block and HEADER `VERSION`/`RELEASE_DATE` in `_java.xml`, and jars in the component folders. Bump the version in `pom.xml`.
